@@ -84,13 +84,15 @@ All with mocked data, no state or API calls yet.
 
 ### 2.2) Form Interactions
 
-- [ ] **Submit button:** Validate input, create new run, set `isStreaming = true`
-- [ ] **Cancel button:** Set `isStreaming = false`
-- [ ] **"New Run" button:** Clear input, reset state
-- [ ] Input validation: Show error if empty
+- [X] **Submit button:** Validate input, create new run, set `isStreaming = true`
+- [X] **Cancel button:** Set `isStreaming = false`
+- [X] **"New Run" button:** Clear input, reset state
+- [X] Input validation: Show error if empty
+- [X] Option A (single-run): block new run while streaming + helper message
 
 ### 2.3) Run History
 
+Note: deferred for single-run learning mode (revisit after streaming)
 - [ ] Display list of all runs
 - [ ] Click run → set as active, display its answer/sources
 - [ ] Submit creates new run, makes it active

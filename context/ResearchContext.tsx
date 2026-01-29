@@ -11,7 +11,7 @@ import type { Depth, ResearchState, Run, RunStatus, Source } from "../lib/types"
 
 type ResearchActions = {
   createRun: (query: string, depth: Depth) => string;
-  setActiveRun: (runId: string) => void;
+  setActiveRun: (runId: string | null) => void;
   updateInput: (text: string) => void;
   setDepth: (depth: Depth) => void;
   setStreaming: (isStreaming: boolean) => void;
@@ -66,7 +66,7 @@ export function ResearchProvider({ children }: { children: React.ReactNode }) {
     return nextRun.id;
   }, []);
 
-  const setActiveRun = useCallback((runId: string) => {
+  const setActiveRun = useCallback((runId: string | null) => {
     setState((prev) => ({
       ...prev,
       activeRunId: runId,

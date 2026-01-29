@@ -1,7 +1,9 @@
 import CitationLink from "./CitationLink";
 import type { Run } from "../lib/types";
 
-type AnswerStreamProps = Pick<Run, "query" | "answer">;
+type AnswerStreamProps = Pick<Run, "query" | "answer"> & {
+  isStreaming: boolean;
+};
 
 function renderWithCitations(text: string) {
   return text.split(/\[(\d+)\]/g).map((chunk, index) => {
@@ -14,7 +16,11 @@ function renderWithCitations(text: string) {
   });
 }
 
-export default function AnswerStream({ query, answer }: AnswerStreamProps) {
+export default function AnswerStream({
+  query,
+  answer,
+  isStreaming,
+}: AnswerStreamProps) {
   const blocks = answer.split("\n\n");
 
   return (
@@ -41,6 +47,12 @@ export default function AnswerStream({ query, answer }: AnswerStreamProps) {
           </p>
         );
       })}
+      {isStreaming ? (
+        <div className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-slate-500">
+          <span className="animate-pulse">▍</span>
+          Streaming response...
+        </div>
+      ) : null}
     </section>
   );
 }

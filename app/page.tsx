@@ -8,7 +8,7 @@ import { useResearch } from "../context/ResearchContext";
 import type { Run, Source } from "../lib/types";
 
 export default function Home() {
-  const { runs, activeRunId } = useResearch();
+  const { runs, activeRunId, isStreaming } = useResearch();
 
   const sources: Source[] = [
     {
@@ -67,7 +67,11 @@ export default function Home() {
               createdAt={activeRun.createdAt}
               status={activeRun.status}
             />
-            <AnswerStream query={activeRun.query} answer={activeRun.answer} />
+            <AnswerStream
+              query={activeRun.query}
+              answer={activeRun.answer}
+              isStreaming={isStreaming}
+            />
           </div>
           <SourcesPanel sources={activeRun.sources} activeSourceId="2" />
         </div>
