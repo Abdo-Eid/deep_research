@@ -1,36 +1,14 @@
-const sources = [
-  {
-    id: "1",
-    title: "Nature: AI's Role in Modern Peer Review",
-    url: "nature.com/articles/s41586-024-0000",
-    snippet:
-      "Initial screenings performed by language models showed a 94% correlation with senior editor assessments regarding basic formatting and scope checks...",
-  },
-  {
-    id: "2",
-    title: "arXiv: LLM Contextual Blindspots in Science",
-    url: "arxiv.org/abs/2401.12345",
-    snippet:
-      "While Transformers excel at summarization, they lack the domain-specific causal reasoning necessary to identify subtle logic errors in niche methods...",
-    active: true,
-  },
-  {
-    id: "3",
-    title: "ScienceDirect: Decentralized Review Pilots",
-    url: "sciencedirect.com/science/article/pii/S123",
-    snippet:
-      "Implementation of AI matching increased the speed of reviewer recruitment by 40%, significantly alleviating reviewer fatigue...",
-  },
-  {
-    id: "4",
-    title: "Elsevier: 2024 AI Ethics Guidelines",
-    url: "elsevier.com/about/policies/ai-use",
-    snippet:
-      "The mandatory disclosure policy ensures transparency and maintains the human-centric integrity of the peer-review process across all...",
-  },
-];
+import type { Source } from "../lib/types";
 
-export default function SourcesPanel() {
+type SourcesPanelProps = {
+  sources: Source[];
+  activeSourceId?: string;
+};
+
+export default function SourcesPanel({
+  sources,
+  activeSourceId,
+}: SourcesPanelProps) {
   return (
     <aside className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
       <div className="flex items-center justify-between">
@@ -51,15 +29,18 @@ export default function SourcesPanel() {
           Sources
         </div>
         <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">
-          4 found
+          {sources.length} found
         </span>
       </div>
       <div className="mt-4 space-y-3">
-        {sources.map((source) => (
+        {sources.map((source) => {
+          const isActive = source.id === activeSourceId;
+
+          return (
           <article
             key={source.id}
             className={`rounded-xl border p-4 text-sm shadow-sm transition ${
-              source.active
+              isActive
                 ? "border-blue-500 bg-blue-50/60"
                 : "border-slate-200 bg-white"
             }`}
@@ -67,7 +48,7 @@ export default function SourcesPanel() {
             <div className="flex items-start gap-3">
               <span
                 className={`flex h-7 w-7 items-center justify-center rounded-md text-xs font-semibold ${
-                  source.active
+                  isActive
                     ? "bg-blue-600 text-white"
                     : "bg-slate-100 text-slate-600"
                 }`}
@@ -79,7 +60,7 @@ export default function SourcesPanel() {
                   <div className="font-semibold text-slate-900">
                     {source.title}
                   </div>
-                  {source.active ? (
+                  {isActive ? (
                     <span className="rounded-full bg-blue-600 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
                       Active
                     </span>
@@ -92,7 +73,8 @@ export default function SourcesPanel() {
               </div>
             </div>
           </article>
-        ))}
+          );
+        })}
       </div>
     </aside>
   );

@@ -24,13 +24,13 @@ A **research chat UI** with:
 
 - [X] ~~Create Next.js 16 app with TypeScript~~
 - [X] ~~Install Tailwind CSS~~
-- [ ] Create `lib/types.ts`: `Source` and `Run` interfaces
+- [X] ~~Create `lib/types.ts`: `Source` and `Run` interfaces~~
 
 ### 1.2) Routes & Layout
 
-- [ ] `app/layout.tsx` — Global shell (header, nav)
-- [ ] `app/page.tsx` — Research page (container)
-- [ ] `app/loading.tsx` — Loading skeleton
+- [X] ~~`app/layout.tsx` — Global shell (header, nav)~~
+- [X] ~~`app/page.tsx` — Research page (container)~~
+- [X] ~~`app/loading.tsx` — Loading skeleton~~
 
 ### 1.3) Static Components
 
@@ -43,19 +43,27 @@ All with mocked data, no state or API calls yet.
 - [X] ~~`components/AnswerStream.tsx` — Text display (static, no streaming)~~
 - [X] ~~`components/SourcesPanel.tsx` — List of source cards~~
 - [X] ~~`components/CitationLink.tsx` — Inline `[1]` references~~
+- [ ] Note: Phase 3 may replace string parsing with structured answer blocks (paragraphs/headings + citation spans)
 
 ### 1.4) Layout
 
 - [X] `/` page: 2-column layout (left: output, right: sources)
-- [ ] Mock a sample `Run` object and pass to components
-- [ ] All components render with mocked data
+- [X] Mock a sample `Run` object and pass to components
+- [X] All components render with mocked data
+
+### Notes (Phase 1 → Phase 3)
+
+- **Run meaning:** one research session (query, timestamp, status, depth, answer, sources)
+- **Source meaning:** a citation backing the answer (id, title, url, snippet; optional verified/usedFor)
+- **Active source:** the source card visually tied to the current answer context (e.g., last clicked citation, currently selected source in the panel, or most recent source referenced while streaming). This creates a clear cross-link between the answer text and the evidence card.
+- **Future refactor:** Phase 3 may replace string parsing with structured answer blocks (paragraphs/headings + citation spans)
 
 **Done when:**
 
-- [ ] `npm run dev` runs without errors
-- [ ] `/` shows full, laid-out UI
-- [ ] Zero TypeScript warnings
-- [ ] Responsive on desktop, tablet, mobile
+- [X] ~~`npm run dev` runs without errors~~
+- [X] ~~`/` shows full, laid-out UI~~
+- [X] ~~Zero TypeScript warnings~~
+- [X] ~~Responsive on desktop, tablet, mobile~~
 
 ---
 
