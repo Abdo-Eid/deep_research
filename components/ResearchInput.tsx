@@ -1,12 +1,16 @@
 import DepthControls from "./DepthControls";
+import { useResearch } from "../context/ResearchContext";
 
 export default function ResearchInput() {
+  const { inputText, updateInput } = useResearch();
+
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
       <textarea
         className="min-h-35 w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-4 text-sm text-slate-700 placeholder:text-slate-400 focus:border-blue-300 focus:outline-none focus:ring-2 focus:ring-blue-100"
         placeholder="What would you like to research today? Enter your academic or technical query..."
-        readOnly
+        value={inputText}
+        onChange={(event) => updateInput(event.target.value)}
       />
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <DepthControls />

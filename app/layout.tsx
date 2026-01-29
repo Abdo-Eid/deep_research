@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import TopBar from "../components/TopBar";
+import { ResearchProvider } from "../context/ResearchContext";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -28,8 +29,10 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-slate-50 text-slate-900`}
       >
-        <TopBar />
-        {children}
+        <ResearchProvider>
+          <TopBar />
+          {children}
+        </ResearchProvider>
       </body>
     </html>
   );

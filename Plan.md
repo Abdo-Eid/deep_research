@@ -67,15 +67,20 @@ All with mocked data, no state or API calls yet.
 
 ---
 
+- .env: created the file with these keys:
+  - AZURE_OPENAI_ENDPOINT=https://depi-gp.openai.azure.com/openai/v1
+  - AZURE_OPENAI_DEPLOYMENT=gpt-oss-120b
+  - AZURE_KEY= 
+  
 ## Phase 2: Streaming API & State Management (~8 hours)
 
 **Learn:** React state, Route Handlers, ReadableStream, Fetch API, async patterns
 
 ### 2.1) State Model
 
-- [ ] Create `hooks/useResearch.ts` or `context/ResearchContext.tsx`
-- [ ] Define: `{ runs: Run[], activeRunId, inputText, depth, isStreaming, error }`
-- [ ] Actions: create run, update input, set streaming, clear error
+- [X] Create `hooks/useResearch.ts` or `context/ResearchContext.tsx`
+- [X] Define: `{ runs: Run[], activeRunId, inputText, depth, isStreaming, error }`
+- [X] Actions: create run, update input, set streaming, clear error
 
 ### 2.2) Form Interactions
 

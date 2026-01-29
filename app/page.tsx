@@ -1,10 +1,15 @@
+"use client";
+
 import AnswerStream from "../components/AnswerStream";
 import ResearchInput from "../components/ResearchInput";
 import RunHeader from "../components/RunHeader";
 import SourcesPanel from "../components/SourcesPanel";
+import { useResearch } from "../context/ResearchContext";
 import type { Run, Source } from "../lib/types";
 
 export default function Home() {
+  const { runs, activeRunId } = useResearch();
+
   const sources: Source[] = [
     {
       id: "1",
@@ -48,6 +53,9 @@ export default function Home() {
     sources,
   };
 
+  const activeRun =
+    runs.find((item) => item.id === activeRunId) ?? run;
+
   return (
     <div className="min-h-screen bg-slate-50">
       <main className="mx-auto w-full max-w-6xl px-6 py-12">
@@ -55,13 +63,13 @@ export default function Home() {
         <div className="mt-8 flex flex-col gap-6">
           <div>
             <RunHeader
-              query={run.query}
-              createdAt={run.createdAt}
-              status={run.status}
+              query={activeRun.query}
+              createdAt={activeRun.createdAt}
+              status={activeRun.status}
             />
-            <AnswerStream query={run.query} answer={run.answer} />
+            <AnswerStream query={activeRun.query} answer={activeRun.answer} />
           </div>
-          <SourcesPanel sources={run.sources} activeSourceId="2" />
+          <SourcesPanel sources={activeRun.sources} activeSourceId="2" />
         </div>
       </main>
     </div>

@@ -21,3 +21,12 @@ export interface Run {
   sources: Source[];
   error?: string;
 }
+
+export type ResearchState = {
+  runs: Run[];
+  activeRunId: string | null;
+  inputText: string;
+  depth: Depth;
+  isStreaming: boolean;
+  error: string | null;
+};
