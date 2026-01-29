@@ -1,8 +1,20 @@
+import AnswerStream from "../components/AnswerStream";
+import ResearchInput from "../components/ResearchInput";
+import RunHeader from "../components/RunHeader";
+import SourcesPanel from "../components/SourcesPanel";
+
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        
+    <div className="min-h-screen bg-slate-50">
+      <main className="mx-auto w-full max-w-6xl px-6 py-12">
+        <ResearchInput />
+        <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+          <div>
+            <RunHeader />
+            <AnswerStream />
+          </div>
+          <SourcesPanel />
+        </div>
       </main>
     </div>
   );

@@ -24,37 +24,36 @@ A **research chat UI** with:
 
 - [X] ~~Create Next.js 16 app with TypeScript~~
 - [X] ~~Install Tailwind CSS~~
-- [ ] Create `lib/types.ts`: `Source` and `Run` interfaces (skip till i learn with ai sdk and try it, define later)
+- [ ] Create `lib/types.ts`: `Source` and `Run` interfaces
 
 ### 1.2) Routes & Layout
 
 - [ ] `app/layout.tsx` — Global shell (header, nav)
-- [ ] `app/page.tsx` — Landing page (simple intro, link to `/research`)
-- [ ] `app/research/page.tsx` — Research page (container)
-- [ ] `app/research/loading.tsx` — Loading skeleton
+- [ ] `app/page.tsx` — Research page (container)
+- [ ] `app/loading.tsx` — Loading skeleton
 
 ### 1.3) Static Components
 
 All with mocked data, no state or API calls yet.
 
-- [ ] `components/TopBar.tsx` — App name + status indicator (idle / researching / error)
-- [ ] `components/ResearchInput.tsx` — Textarea + submit button
-- [ ] `components/DepthControls.tsx` — Select/slider: shallow / normal / deep
-- [ ] `components/RunHeader.tsx` — Query, timestamp, status badge
-- [ ] `components/AnswerStream.tsx` — Text display (static, no streaming)
-- [ ] `components/SourcesPanel.tsx` — List of source cards
-- [ ] `components/CitationLink.tsx` — Inline `[1]` references
+- [X] ~~`components/TopBar.tsx` — App name + status indicator (idle / researching / error)~~
+- [X] ~~`components/ResearchInput.tsx` — Textarea + submit button~~
+- [X] ~~`components/DepthControls.tsx` — Select/slider: shallow / normal / deep~~
+- [X] ~~`components/RunHeader.tsx` — Query, timestamp, status badge~~
+- [X] ~~`components/AnswerStream.tsx` — Text display (static, no streaming)~~
+- [X] ~~`components/SourcesPanel.tsx` — List of source cards~~
+- [X] ~~`components/CitationLink.tsx` — Inline `[1]` references~~
 
 ### 1.4) Layout
 
-- [ ] `/research` page: 2-column layout (left: output, right: sources)
+- [X] `/` page: 2-column layout (left: output, right: sources)
 - [ ] Mock a sample `Run` object and pass to components
 - [ ] All components render with mocked data
 
 **Done when:**
 
 - [ ] `npm run dev` runs without errors
-- [ ] `/research` shows full, laid-out UI
+- [ ] `/` shows full, laid-out UI
 - [ ] Zero TypeScript warnings
 - [ ] Responsive on desktop, tablet, mobile
 
