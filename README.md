@@ -32,6 +32,19 @@ The architecture prioritizes:
 The result should feel more like a **research assistant that shows its work**
 than a chatbot that guesses.
 
+## Getting Started
+
+First, run the development server:
+
+```bash
+npm run dev
+# or
+bun --bun dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+
 ## Core Goals
 
 1. **Phase 1:** Learn Next.js fundamentals by building a research UI

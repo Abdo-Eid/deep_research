@@ -22,9 +22,9 @@ A **research chat UI** with:
 
 ### 1.1) Project Setup
 
-- [ ] Create Next.js 16 app with TypeScript
-- [ ] Install Tailwind CSS
-- [ ] Create `lib/types.ts`: `Source` and `Run` interfaces
+- [X] ~~Create Next.js 16 app with TypeScript~~
+- [X] ~~Install Tailwind CSS~~
+- [ ] Create `lib/types.ts`: `Source` and `Run` interfaces (skip till i learn with ai sdk and try it, define later)
 
 ### 1.2) Routes & Layout
 
