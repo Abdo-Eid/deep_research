@@ -1,4 +1,5 @@
 # Deep Research Assistant (Next.js 16 + Vercel AI SDK + Azure AI)
+![app image](screen.png)
 
 ## Overview
 
@@ -32,6 +33,44 @@ The architecture prioritizes:
 The result should feel more like a **research assistant that shows its work**
 than a chatbot that guesses.
 
+
+## How It Works
+
+Rough steps (backend research flow):
+
+- Take input (`query`, `depth`).
+- Generate search queries (breadth is fixed to 2 for now).
+- Map through each query and search the web for a relevant result (Tavily search).
+- Analyze each result to produce learnings and follow-up questions.
+- If depth > 0, follow up with new queries (recursive).
+- Extract page content for relevant URLs (Tavily extract) to enrich learnings.
+
+Depth mapping:
+
+- shallow → 1
+- normal → 2
+- deep → 3
+
+Example (Electric Cars, depth = 2, breadth = 2):
+
+```
+Level 0 (Initial Query): "Electric Cars"
+│
+├── Level 1 (depth = 1):
+│   ├── Sub-query 1: "Tesla Model 3 specifications"
+│   └── Sub-query 2: "Electric car charging infrastructure"
+│
+└── Level 2 (depth = 2):
+    ├── From Sub-query 1:
+    │   ├── "Model 3 range capacity"
+    │   └── "Model 3 pricing"
+    │
+    └── From Sub-query 2:
+        ├── "Fast charging stations in US"
+        └── "Home charging installation"
+```
+
+
 ## Getting Started
 
 First, run the development server:
@@ -54,6 +93,7 @@ Required `.env` values:
 AZURE_RESOURCE_NAME=depi-gp
 AZURE_OPENAI_DEPLOYMENT=gpt-oss-120b
 AZURE_KEY=your_azure_key_here
+TAVILY_API_KEY=your_tavily_key_here
 ```
 
 Request body (stable contract):
@@ -65,6 +105,7 @@ Request body (stable contract):
 Streaming endpoint:
 
 - `POST /api/research` → streams plain text chunks
+- Use `Accept: application/json` for structured output (answer, claims, conflicts, sources)
 
 
 ## Core Goals

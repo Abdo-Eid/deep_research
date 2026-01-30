@@ -168,36 +168,44 @@ Note: deferred for single-run learning mode (revisit after streaming)
 
 **Learn:** Vercel AI SDK, Azure AI Foundry, structured research workflows, tool calling
 
+### Deferred Checks (Backend Quality)
+
+- Validate JSON output quality (extracted text, learnings, follow-ups, report coherence)
+- Add response summary counts (queries/results/learnings) for quick inspection
+- Consider domain filtering (e.g., exclude low-signal sources like videos)
+- Deduplicate search results across recursive steps
+- Optional: add text streaming mode for UI response
+
 ### 3.1) AI Foundation
 
 - [X] ~~Configure Vercel AI SDK with Azure credentials~~
 - [X] ~~Set up gpt-oss-120b model endpoint~~
 - [X] ~~Replace `/api/research/route.ts` mocked logic with real Vercel AI SDK streaming~~
 - [X] ~~Document AI SDK integration pattern (README)~~
-- [ ] Validate that frontend continues to work unchanged
+- [X] ~~Validate that frontend continues to work unchanged~~
 
 ### 3.2) Structured Research Prompts
 
-- [ ] Design research system prompt (not just chat)
-- [ ] Break down queries into research steps
-- [ ] Implement multi-step query planning: decompose question into sub-questions
-- [ ] Orchestrate research: plan → search → extract → synthesize
+- [X] ~~Design research system prompt (planner + synthesizer)~~
+- [X] ~~Break down queries into research steps~~
+- [X] ~~Implement multi-step query planning: decompose question into sub-questions~~
+- [X] ~~Orchestrate research: plan → search → extract → synthesize~~
 
 ### 3.3) Tool Calling
 
-- [ ] Implement web search tool (or mock with predefined sources)
-- [ ] Implement document fetch tool
-- [ ] Implement text extraction tool
-- [ ] Implement citation linking tool
+- [X] ~~Implement web search tool (Tavily)~~
+- [X] ~~Implement document fetch tool (Tavily extract)~~
+- [X] ~~Implement text extraction tool (Tavily extract)~~
+- [X] ~~Implement citation linking tool (backend mapping)~~
 - [ ] Track which tool was used for each claim
 
 ### 3.4) Source Evaluation & Citation
 
-- [ ] Track which source supports which claim
-- [ ] Implement source quality scoring
-- [ ] Verify citations (ensure claim actually appears in source)
-- [ ] Render citations that link to verified sources
-- [ ] Handle conflicting sources (note viewpoint differences)
+- [X] ~~Track which source supports which claim~~
+- [X] ~~Implement source quality scoring~~
+- [X] ~~Verify citations (ensure claim actually appears in source)~~
+- [ ] ~~Render citations that link to verified sources~~ (deferred: UI)
+- [ ] Handle conflicting sources (model-reported, no automatic verification yet)
 
 ### 3.5) Follow-up & Refinement
 
@@ -208,11 +216,10 @@ Note: deferred for single-run learning mode (revisit after streaming)
 
 ### 3.6) Synthesis & Output
 
-- [ ] Synthesize information from multiple sources
-- [ ] Generate structured answer with clear sections
+- [X] ~~Synthesize information from multiple sources~~
+- [X] ~~Generate structured answer with clear sections~~
 - [ ] Include confidence/certainty indicators (if appropriate)
 - [ ] Export research results to Markdown with full citations
-- [ ] Optional: PDF export
 
 **"Done" definition for Phase 3 (Company Deliverable):**
 
