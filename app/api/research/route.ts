@@ -2,9 +2,12 @@ import { streamText } from "ai";
 import { createAzure } from "@ai-sdk/azure";
 import { z } from "zod";
 
-// Validate request body (and force non-empty query)
+const depthSchema = z.enum(["shallow", "normal", "deep"]);
+
+// Validate request body (and force non-empty query + required depth)
 const bodySchema = z.object({
   query: z.string().trim().min(1, "Query is required."),
+  depth: depthSchema,
 });
 
 // Read env once, fail fast on boot (no mystery runtime crashes)
@@ -23,6 +26,12 @@ const azure = createAzure({
   // Optional: apiVersion, headers, fetch, useDeploymentBasedUrls
 });
 
+
+export async function GET() {
+  return Response.json({
+    usage: "POST { query: string, depth: 'shallow' | 'normal' | 'deep' }",
+  });
+}
 
 export async function POST(req: Request) {
   // Reject huge bodies early (simple DoS protection)
@@ -51,6 +60,12 @@ export async function POST(req: Request) {
   // If the client disconnects, abort upstream work too
   req.signal.addEventListener("abort", () => controller.abort(), { once: true });
 
+  const startedAt = Date.now();
+  console.info("[research] request", {
+    queryLength: parsed.data.query.length,
+    depth: parsed.data.depth,
+  });
+
   try {
     const result = streamText({
       model: azure.chat(deployment), // chat-completions path, /chat instead of /completions
@@ -63,7 +78,11 @@ export async function POST(req: Request) {
     });
 
     // Return streaming response (AI SDK sets reasonable headers)
-    return result.toTextStreamResponse();
+    const response = result.toTextStreamResponse();
+    response.headers.set("x-query-length", String(parsed.data.query.length));
+    response.headers.set("x-depth", parsed.data.depth);
+    response.headers.set("x-elapsed-ms", String(Date.now() - startedAt));
+    return response;
   } catch (err) {
     // 9) Distinguish abort from real server errors
     if (controller.signal.aborted) {

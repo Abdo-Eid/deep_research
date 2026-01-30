@@ -47,9 +47,9 @@ All with mocked data, no state or API calls yet.
 
 ### 1.4) Layout
 
-- [X] `/` page: 2-column layout (left: output, right: sources)
-- [X] Mock a sample `Run` object and pass to components
-- [X] All components render with mocked data
+- [X] ~~`/` page: 2-column layout (left: output, right: sources)~~
+- [X] ~~Mock a sample `Run` object and pass to components~~
+- [X] ~~All components render with mocked data~~
 
 ### Notes (Phase 1 → Phase 3)
 
@@ -78,81 +78,89 @@ All with mocked data, no state or API calls yet.
 
 ### 2.1) State Model
 
-- [X] Create `hooks/useResearch.ts` or `context/ResearchContext.tsx`
-- [X] Define: `{ runs: Run[], activeRunId, inputText, depth, isStreaming, error }`
-- [X] Actions: create run, update input, set streaming, clear error
+- [X] ~~Create `hooks/useResearch.ts` or `context/ResearchContext.tsx`~~
+- [X] ~~Define: `{ runs: Run[], activeRunId, inputText, depth, isStreaming, error }`~~
+- [X] ~~Actions: create run, update input, set streaming, clear error~~
 
 ### 2.2) Form Interactions
 
-- [X] **Submit button:** Validate input, create new run, set `isStreaming = true`
-- [X] **Cancel button:** Set `isStreaming = false`
-- [X] **"New Run" button:** Clear input, reset state
-- [X] Input validation: Show error if empty
-- [X] Option A (single-run): block new run while streaming + helper message
+- [X] ~~Submit button: Validate input, create new run, set `isStreaming = true`~~
+- [X] ~~Cancel button: Set `isStreaming = false`~~
+- [X] ~~"New Run" button: Clear input, reset state~~
+- [X] ~~Input validation: Show error if empty~~
+- [X] ~~Option A (single-run): block new run while streaming + helper message~~
 
 ### 2.3) Run History
 
 Note: deferred for single-run learning mode (revisit after streaming)
-- [ ] Display list of all runs
-- [ ] Click run → set as active, display its answer/sources
-- [ ] Submit creates new run, makes it active
+- [ ] ~~Display list of all runs~~
+- [ ] ~~Click run → set as active, display its answer/sources~~
+- [ ] ~~Submit creates new run, makes it active~~
 
 ### 2.4) Backend API (Mocked)
 
-- [ ] Create `app/api/research/route.ts`
-- [ ] Handle `POST /api/research` with `{ query: string, depth: string }`
-- [ ] Return `ReadableStream` with text chunks
-- [ ] Stream a predefined answer (500–1000 words, word-by-word)
-- [ ] Add delays between chunks (~50ms to simulate processing)
-- [ ] After stream, include mocked sources (3–5 sources as JSON)
-- [ ] Error handling: 400 for invalid input, 500 for errors
+- [X] ~~Create `app/api/research/route.ts` (real AI route used instead of mock)~~
+- [X] ~~Handle `POST /api/research` with `{ query: string, depth: string }`~~
+- [X] ~~Return `ReadableStream` with text chunks~~
+- [ ] ~~Stream a predefined answer (500–1000 words, word-by-word)~~ (skipped for real AI route)
+- [ ] ~~Add delays between chunks (~50ms to simulate processing)~~ (skipped for real AI route)
+- [ ] ~~After stream, include mocked sources (3–5 sources as JSON)~~ (skipped for real AI route)
+- [X] ~~Error handling: 400 for invalid input, 500 for errors~~
+- Note: Using real AI route in Phase 3; mock streaming steps are intentionally skipped.
 
 ### 2.5) Client Stream Consumer
 
-- [ ] On submit, call `POST /api/research` with `{ query, depth }`
-- [ ] Read response body as text stream
-- [ ] Append chunks to answer text in real-time
-- [ ] Show blinking cursor `▍` while streaming
-- [ ] After stream ends, display sources
-- [ ] Handle errors gracefully (show message, retry button)
+- [X] ~~On submit, call `POST /api/research` with `{ query, depth }`~~
+- [X] ~~Read response body as text stream~~
+- [X] ~~Append chunks to answer text in real-time~~
+- [X] ~~Show blinking cursor `▍` while streaming~~
+- [ ] After stream ends, display sources (deferred)
+- [X] ~~Handle errors gracefully (show message, retry button)~~
 
 ### 2.6) Component Updates
 
 **AnswerStream:**
 
-- [ ] Accept `{ text: string, isStreaming: boolean }` props
-- [ ] Render text incrementally as chunks arrive
-- [ ] Show/hide cursor based on `isStreaming`
-- [ ] Render citations like `[1]` (styling only)
+- [X] ~~Accept `answer` + `isStreaming` props (query used for title)~~
+- [X] ~~Render text incrementally as chunks arrive~~
+- [X] ~~Show/hide cursor based on `isStreaming`~~
+- [X] ~~Render citations like `[1]` (styling only)~~
 
 **SourcesPanel:**
 
-- [ ] Display sources after stream ends
-- [ ] Each card: title, URL, snippet
-- [ ] Optional: Highlight source on citation click
+- [ ] ~~Display sources after stream ends~~ (deferred)
+- [X] ~~Each card: title, URL, snippet~~
+- [X] ~~Optional: Highlight source on citation click~~
 
 ### 2.7) Cleanup & Cancellation
 
-- [ ] Click Cancel → stop fetch, clear streaming state
-- [ ] Abort fetch on unmount
-- [ ] No memory leaks
+- [X] ~~Click Cancel → stop fetch, clear streaming state~~
+- [X] ~~Abort fetch on unmount~~
+- [X] ~~No memory leaks~~
 
 ### 2.8) UI Feedback
 
-- [ ] Disable submit button while streaming
-- [ ] Show error messages
-- [ ] Status badge: "idle" / "researching" / "error"
-- [ ] Clear form after successful submit
+- [X] ~~Disable submit button while streaming~~
+- [X] ~~Show error messages~~
+- [X] ~~Status badge: "idle" / "researching" / "error"~~
+- [X] ~~Clear form after successful submit~~
+
+### Memory Leak Notes (Phase 2)
+
+- Abort ongoing fetch on unmount so the stream stops when the page changes.
+- Cancel should abort the stream and prevent further chunk appends.
+- Avoid state updates after abort (guard inside the read loop).
+- Clear the AbortController ref once the stream ends.
 
 **Done when:**
 
-- [ ] Type question → submit → run appears in history
-- [ ] Text appears incrementally (streaming visible)
-- [ ] Cursor animates while streaming
-- [ ] Sources appear after stream
-- [ ] Can cancel mid-stream
-- [ ] Can switch between multiple runs
-- [ ] No console errors
+- [ ] ~~Type question → submit → run appears in history~~ (deferred: single-run mode)
+- [X] ~~Text appears incrementally (streaming visible)~~
+- [X] ~~Cursor animates while streaming~~
+- [ ] ~~Sources appear after stream~~ (deferred)
+- [X] ~~Can cancel mid-stream~~
+- [ ] ~~Can switch between multiple runs~~ (deferred: single-run mode)
+- [X] ~~No console errors~~
 
 ---
 
@@ -162,11 +170,11 @@ Note: deferred for single-run learning mode (revisit after streaming)
 
 ### 3.1) AI Foundation
 
-- [ ] Configure Vercel AI SDK with Azure credentials
-- [ ] Set up gpt-oss-120b model endpoint
-- [ ] Replace `/api/research/route.ts` mocked logic with real Vercel AI SDK streaming
+- [X] ~~Configure Vercel AI SDK with Azure credentials~~
+- [X] ~~Set up gpt-oss-120b model endpoint~~
+- [X] ~~Replace `/api/research/route.ts` mocked logic with real Vercel AI SDK streaming~~
+- [X] ~~Document AI SDK integration pattern (README)~~
 - [ ] Validate that frontend continues to work unchanged
-- [ ] Document the AI SDK integration pattern
 
 ### 3.2) Structured Research Prompts
 

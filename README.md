@@ -44,6 +44,28 @@ bun --bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## AI SDK Integration (Phase 3)
+
+This project uses the Vercel AI SDK with Azure OpenAI in `app/api/research/route.ts`.
+
+Required `.env` values:
+
+```
+AZURE_RESOURCE_NAME=depi-gp
+AZURE_OPENAI_DEPLOYMENT=gpt-oss-120b
+AZURE_KEY=your_azure_key_here
+```
+
+Request body (stable contract):
+
+```json
+{ "query": "What is machine learning?", "depth": "normal" }
+```
+
+Streaming endpoint:
+
+- `POST /api/research` → streams plain text chunks
+
 
 ## Core Goals
 
